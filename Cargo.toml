@@ -1,0 +1,37 @@
+[package]
+name = "rmcp"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <you@example.com>"]
+description = "Rust implementation of an MCP server inspired by azure-devops-mcp"
+license = "MIT"
+repository = ""
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+thiserror = "1.0"
+reqwest = { version = "0.11", features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+open = "3"
+regex = "1"
+async-trait = "0.1"
+
+[dev-dependencies]
+# For tests
+serde_yaml = "0.9"
+tempfile = "3"
+mockito = "0.31"
+assert_cmd = "2"
+
+[workspace]
+
+[profile.dev]
+opt-level = 0
+
+[profile.release]
+opt-level = 3
